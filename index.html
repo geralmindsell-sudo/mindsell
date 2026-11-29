@@ -63,6 +63,8 @@
   .links a:not(.btn){opacity:.8;transition:.2s}
   .links a:not(.btn):hover{opacity:1;color:var(--olive)}
   .links .btn{padding:10px 22px;font-size:.78rem}
+  .links a.area-link{opacity:1;border:1px solid rgba(255,248,236,.35);border-radius:999px;padding:9px 18px;font-size:.72rem}
+  .links a.area-link:hover{border-color:var(--olive);color:var(--olive)}
   .burger{display:none;background:none;border:0;color:var(--ivory);font-size:1.6rem;cursor:pointer}
 
   /* HERO */
@@ -297,6 +299,7 @@
       <a href="#pump">Pump Business</a>
       <a href="#faq">Dúvidas</a>
       <a href="#contato" class="btn btn-olive">Contato</a>
+      <a href="/area" class="area-link" aria-label="Área reservada para equipa e clientes">Área reservada</a>
     </div>
   </div>
 </nav>
@@ -560,7 +563,7 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 MIND SELL | Todos os Direitos Reservados</span>
-    <a href="#" id="conduta">Código de Conduta e Ética</a>
+    <span style="display:flex;gap:22px;flex-wrap:wrap"><a href="#" id="conduta">Código de Conduta e Ética</a><a href="/area">Área reservada</a></span>
   </div>
 </footer>
 
