@@ -169,3 +169,21 @@ tr.click{cursor:pointer}tr.click:hover td{background:#FBF5EA}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.row3{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden}#pv,#pv *{visibility:visible}#pv{position:absolute;left:0;top:0;width:100%}.note{display:none}}
+.pvbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--olive);color:var(--deep);font-size:14px}
+.pvbar .btn{background:var(--deep);color:var(--ivory);border-color:var(--deep)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.slide .pbig{font-size:3.6cqw;font-weight:300;line-height:1.25;max-width:85%}
+.slide .pmid{font-size:2.3cqw;line-height:1.45;max-width:90%}
+.slide .plbl{font-size:1.9cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--olived);margin-bottom:1cqw}
+.slide .pchips{display:flex;flex-wrap:wrap;gap:1cqw}.slide .pchips span{font-size:2.1cqw;border:1px solid var(--line);border-radius:999px;padding:.6cqw 1.4cqw}
+.slide .ptl{display:grid;gap:1.2cqw}.slide .ptl div{display:grid;grid-template-columns:4cqw 1fr auto;align-items:center;gap:1.5cqw;border-bottom:1px solid var(--line);padding-bottom:1cqw}
+.slide .ptl b{width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--olive);color:var(--deep);display:grid;place-items:center;font-size:1.6cqw}
+.slide .ptl span{font-size:2.4cqw}.slide .ptl small{font-size:2cqw;color:var(--olived);font-weight:600}
+.slide .pinv{display:grid;grid-template-columns:1fr 1.4fr;gap:4cqw;align-items:start}
+.slide .pinv small{display:block;font-size:1.5cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:1cqw}
+.slide .pinv b{font-size:4cqw;font-weight:300}.slide .pinv p{font-size:2cqw;margin:0;line-height:1.4}
+.slide .pcond{margin:0;padding-left:2.4cqw;font-size:2.1cqw;color:#E8DCC6;line-height:1.6}
+.a4.long{aspect-ratio:auto;overflow:visible}.a4 ul{margin:4px 0;padding-left:1.4em}.a4 table{width:100%;font-size:inherit}
+@media print{.slide{break-after:page;border-radius:0}.a4{border:0}}
+
+.slide .row{font-size:1.9cqw}.slide .e{font-size:1.9cqw}
