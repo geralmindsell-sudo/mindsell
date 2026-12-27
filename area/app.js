@@ -81,7 +81,8 @@ async function boot(){const{data:{session}}=await sb.auth.getSession();if(!sessi
  await load();S.me=D.users.find(u=>u.id===me.id)||me;render();lastUnread=null;pollMsgs()}
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){S.me=null;S.view='login';render()}});
 
-function render(){setTimeout(setTitle,0);const a=$('#app');a.innerHTML=S.asClient&&S.view==='app'?clientView():S.view==='loading'?'<div class="loading">A carregar…</div>':S.view==='login'?login():S.view==='noaccess'?noAccess():S.view==='client'?clientView():shell()}
+const KEEP=['mod','sel','ftab','ctab','area','task','dash'];function saveNav(){try{if(S.view==='app'){sessionStorage.setItem('ms_nav',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))));if(location.hash.slice(1)!==S.mod)history.replaceState(null,'','#'+S.mod)}}catch(e){}}
+function render(){setTimeout(setTitle,0);saveNav();const a=$('#app');a.innerHTML=S.asClient&&S.view==='app'?clientView():S.view==='loading'?'<div class="loading">A carregar…</div>':S.view==='login'?login():S.view==='noaccess'?noAccess():S.view==='client'?clientView():shell()}
 
 // ---------- entrada
 function login(){const t=S.authTab;return `<div class="login"><div class="art"><h1>MindSell</h1><span class="script">área reservada</span><p>Acesso exclusivo da equipa e dos clientes MindSell.</p></div>
@@ -398,6 +399,7 @@ if(d.up||d.docup!==undefined||d.rup){const files=[...e.target.files];if(!files.l
  await w(Promise.resolve({}),'Carregado.')}catch(err){toast('Não foi possível carregar: '+err.message)}}});
 
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S.view==='app'&&MODS.some(m=>m[0]===h)&&can(h)&&S.mod!==h){S.mod=h;S.sel=null;S.form=null;S.task=null;render()}});
+try{const n=JSON.parse(sessionStorage.getItem('ms_nav')||'null');if(n)KEEP.forEach(k=>{if(n[k]!==undefined)S[k]=n[k]})}catch(e){}
 const h0=location.hash.slice(1);if(MODS.some(m=>m[0]===h0))S.mod=h0;
 render();boot().catch(err=>{console.error(err);S.view='login';render();toast('Sem ligação ao servidor. Se a app ficou mais de 7 dias sem uso, reative o projeto no Supabase.')});
 }
