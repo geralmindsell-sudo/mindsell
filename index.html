@@ -297,6 +297,23 @@
   .n2,.n4{left:75%}
   .n1{top:22%} .n2{top:66%} .n3,.n4{top:73%}
   .n1 i,.n3 i{right:-30px;top:8px} .n2 i,.n4 i{left:-30px;top:8px}
+  .pump-top{max-width:900px;margin-bottom:54px}
+  .pump-title{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:200;line-height:1.02;text-transform:uppercase;margin:0}
+  .pump-title strong{font-weight:600}
+  .pump-title span{font-family:'Great Vibes',cursive;text-transform:none;font-weight:400;color:var(--olive-dark);font-size:1.05em}
+  .pump-sub{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.55;margin:20px 0 0;max-width:760px}
+  .pump-del{list-style:none;counter-reset:pd;padding:0;margin:0}
+  .pump-del li{counter-increment:pd;display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .pump-del li::before{content:counter(pd,decimal-leading-zero);grid-row:span 2;font-weight:600;color:var(--olive-dark);font-size:1.1rem}
+  .pump-del b{font-weight:600;font-size:1.05rem}
+  .pump-del span{font-size:.95rem;line-height:1.5;margin-top:2px}
+  .pump-bonus{margin-top:22px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px dashed var(--olive-dark);border-radius:14px;background:rgba(149,178,107,.08)}
+  .pump-bonus .tag{flex:none;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:var(--olive);color:var(--brown-dark);padding:5px 10px;border-radius:999px;margin-top:2px}
+  .pump-bonus p{margin:0;font-size:.95rem;line-height:1.5}
+  .pump-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 28px}
+  .pump-plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .pump-plans b{display:block;font-size:1.15rem;font-weight:600}
+  .pump-plans small{font-size:.85rem;color:var(--olive-dark);font-weight:500}
   .pump-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
   .pump-h{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--olive-dark);margin:6px 0 12px}
   .pump-h+ul+.pump-h{margin-top:34px}
@@ -471,7 +488,7 @@
       <h2 class="ph-title">Pump<span>Business</span></h2>
       <p class="ph-tag">Marketing e vendas<br><strong>no mesmo motor.</strong></p>
       <p class="ph-vagas"><span class="vagas"><i></i>Vagas limitadas</span></p>
-      <div class="ph-plans"><span><b>Pump 1</b> · 3 meses · 1 formação</span><span><b>Pump 2</b> · 6 meses · 3 formações</span><span><b>Pump 3</b> · 12 meses · 6 formações</span></div>
+      <div class="ph-plans"><span><b>Pump 1</b> · 3 meses</span><span><b>Pump 2</b> · 6 meses</span><span><b>Pump 3</b> · 12 meses</span></div>
     </div>
     <div class="orbit reveal" aria-label="As duas frentes da MindSell à volta do programa">
       <div class="ring"></div><div class="ring r2"></div><div class="glowc"></div>
@@ -484,24 +501,37 @@
 
 <!-- PUMP BUSINESS -->
 <section id="pump">
-  <div class="wrap pump-grid">
-    <div class="reveal">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Um programa,<br><strong>não um serviço.</strong></h2>
-      <p class="lead">Os serviços resolvem uma parte. O Pump Business assume o sistema comercial inteiro durante 3, 6 ou 12 meses, com metas de vendas definidas no arranque e medidas todos os meses.</p>
-      <p class="pump-note">O que entra em cada Pump é desenhado à medida, depois do Diagnóstico 360º. Inclui formação da equipa, escolhida conforme o que o diagnóstico mostrar: 1 formação no Pump 1, 3 no Pump 2 e 6 no Pump 3.</p>
-      <div class="hero-cta"><a href="/pump-business" target="_blank" rel="noopener" class="btn btn-brown">Quero o Pump Business</a><span class="vagas light"><i></i>Vagas limitadas</span></div>
+  <div class="wrap">
+    <div class="pump-top reveal">
+      <h2 class="pump-title">Como funciona o<br><strong>Pump <span>Business</span></strong></h2>
+      <p class="pump-sub">Um programa, não um serviço. Durante 3, 6 ou 12 meses, a MindSell assume o sistema comercial do seu negócio, marketing e vendas no mesmo motor, com metas definidas no arranque e medidas todos os meses.</p>
     </div>
-    <div class="reveal">
-      <h3 class="pump-h">Para quem já cansou de improvisar</h3>
-      <ul class="pump-list">
-        <li>Bom produto, vendas irregulares</li>
-        <li>Marketing sem saber o que volta</li>
-        <li>Equipa comercial sem método nem metas</li>
-        <li>Lançamento, expansão ou novo mercado</li>
-      </ul>
-      <h3 class="pump-h">Como corre</h3>
-      <p class="pump-flow"><span>Diagnóstico 360º</span><span>Estratégia</span><span>Processo comercial</span><span>Formação da equipa</span><span>Marketing que converte</span><span>Conteúdo e autoridade</span></p>
+    <div class="pump-grid">
+      <div class="reveal">
+        <h3 class="pump-h">O que o Pump Business entrega</h3>
+        <ol class="pump-del">
+          <li><b>Diagnóstico 360º</b><span>Onde o seu negócio perde dinheiro hoje, do primeiro contacto ao pagamento.</span></li>
+          <li><b>Estratégia e metas de vendas</b><span>Números concretos definidos no arranque e revistos todos os meses.</span></li>
+          <li><b>Processo comercial instalado</b><span>Funil, CRM, guiões e follow-up a funcionar, não num documento esquecido.</span></li>
+          <li><b>Marketing que converte</b><span>Conteúdo, campanhas e site a trazer contactos que compram, não só seguidores.</span></li>
+          <li><b>Execução Agency + Selling</b><span>A equipa MindSell a operar consigo, não só a aconselhar.</span></li>
+          <li><b>Reunião mensal de resultados</b><span>O que entrou, o que se vendeu, o que muda no mês seguinte.</span></li>
+        </ol>
+        <div class="pump-bonus"><span class="tag">E ainda</span><p><b>Formação da equipa incluída</b>, escolhida conforme o que o diagnóstico mostrar: 1 formação no Pump 1, 3 no Pump 2 e 6 no Pump 3.</p></div>
+      </div>
+      <div class="reveal">
+        <h3 class="pump-h">Para quem já cansou de improvisar</h3>
+        <ul class="pump-list">
+          <li>Bom produto, vendas irregulares</li>
+          <li>Marketing sem saber o que volta</li>
+          <li>Equipa comercial sem método nem metas</li>
+          <li>Lançamento, expansão ou novo mercado</li>
+        </ul>
+        <h3 class="pump-h">Como corre</h3>
+        <p class="pump-flow"><span>Diagnóstico 360º</span><span>Estratégia</span><span>Processo comercial</span><span>Marketing que converte</span><span>Conteúdo e autoridade</span></p>
+        <div class="pump-plans"><div><b>Pump 1</b><small>3 meses</small></div><div><b>Pump 2</b><small>6 meses</small></div><div><b>Pump 3</b><small>12 meses</small></div></div>
+        <div class="hero-cta"><a href="/pump-business" target="_blank" rel="noopener" class="btn btn-brown">Quero o Pump Business</a><span class="vagas light"><i></i>Vagas limitadas</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -534,7 +564,7 @@
     <div class="faq reveal">
       <details><summary><span class="q">01</span>Com que tipo de empresas a MINDSELL trabalha?</summary><p>Pequenas, médias e grandes empresas que querem estruturar a área comercial e o marketing — de serviços, saúde, retalho, eventos e indústria, entre outros. Também trabalhamos com profissionais que querem posicionar a marca pessoal.</p></details>
       <details><summary><span class="q">02</span>Qual é a diferença entre uma agência comum e a MINDSELL?</summary><p>Não entregamos só publicações e anúncios. Ligamos o marketing ao processo de vendas: definimos o cliente ideal, qualificamos os contactos e acompanhamos os números até ao fecho.</p></details>
-      <details><summary><span class="q">03</span>O que é o Pump Business?</summary><p>É o programa da MindSell que une marketing e vendas: as duas frentes, Agency e Selling, trabalham juntas no seu negócio durante 3, 6 ou 12 meses (Pump 1, Pump 2 e Pump 3), com etapas desenhadas à medida da duração contratada. Inclui formação da equipa conforme a necessidade: 1 formação no Pump 1, 3 no Pump 2 e 6 no Pump 3.</p></details>
+      <details><summary><span class="q">03</span>O que é o Pump Business?</summary><p>É o programa da MindSell que une marketing e vendas: as duas frentes, Agency e Selling, trabalham juntas no seu negócio durante 3, 6 ou 12 meses (Pump 1, Pump 2 e Pump 3), com etapas desenhadas à medida da duração contratada. Além disso, inclui formação da equipa conforme a necessidade: 1 formação no Pump 1, 3 no Pump 2 e 6 no Pump 3.</p></details>
       <details><summary><span class="q">04</span>Posso contratar só uma das frentes?</summary><p>Sim. Agency e Selling podem ser contratadas em separado ou em conjunto, conforme o objectivo e o orçamento. Se quiser as duas a trabalhar como um só sistema, isso é o Pump Business.</p></details>
       <details><summary><span class="q">05</span>Fazem recuperação de dívidas?</summary><p>Sim, através da MINDSELL Selling. Analisamos a carteira em atraso, priorizamos por valor e antiguidade, contactamos e negociamos com os devedores e formalizamos acordos de pagamento por escrito. Firmes no valor, cuidadosos com a relação.</p></details>
       <details><summary><span class="q">06</span>Como funciona o primeiro contacto?</summary><p>Preencha o formulário ou fale connosco pelo WhatsApp. Marcamos uma conversa para perceber o negócio e propomos o caminho mais adequado.</p></details>
